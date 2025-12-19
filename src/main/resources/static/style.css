@@ -1,0 +1,755 @@
+/* ============================================================================
+   CALLSYNC - MODERN VIDEO CALLING APP
+   Professional design with glassmorphism, smooth animations, and great UX
+   ============================================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Color Palette */
+    --primary: #6366f1;          /* Indigo */
+    --primary-dark: #4f46e5;     /* Darker Indigo */
+    --accent: #ec4899;            /* Pink */
+    --success: #10b981;            /* Emerald */
+    --danger: #ef4444;             /* Red */
+    --bg-dark: #0f172a;            /* Very Dark Blue */
+    --bg-card: rgba(15, 23, 42, 0.6);
+    --text-primary: #f1f5f9;       /* Light Slate */
+    --text-secondary: #cbd5e1;     /* Slate */
+    --border: rgba(148, 163, 184, 0.2);
+    
+    /* Spacing */
+    --gap: 1.5rem;
+    --radius: 16px;
+    
+    /* Transitions */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--bg-dark) 0%, #1e293b 100%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Animation */
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(ellipse at 20% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* ============================================================================
+   NAVBAR
+   ============================================================================ */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+}
+
+.navbar-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.logo-icon {
+    font-size: 2rem;
+    display: inline-block;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.user-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid var(--border);
+    padding: 0.75rem 1.25rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Fix for remote video display */
+#remoteVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #000;
+}
+
+/* Hide the "Waiting" overlay when video is received */
+.no-connection-state.hidden {
+    display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+/* Force local preview to be normal */
+#localVideo {
+    transform: scaleX(-1) ;
+}
+
+/* Force remote video to be normal */
+#remoteVideo {
+    transform: scaleX(-1);
+}
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.user-id-display {
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* ============================================================================
+   MAIN CONTENT
+   ============================================================================ */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: var(--gap);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+}
+
+/* ============================================================================
+   VIDEO GRID
+   ============================================================================ */
+
+.video-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap);
+    flex: 1;
+    min-height: 500px;
+}
+
+.video-container {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    transition: var(--transition);
+}
+
+.video-container:hover {
+    box-shadow: 0 25px 80px rgba(99, 102, 241, 0.2);
+    transform: translateY(-2px);
+}
+
+.video-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.video-element {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #000;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: slideIn 0.5s ease-out;
+}
+
+.video-overlay.remote {
+    top: auto;
+    left: auto;
+    bottom: 1rem;
+    right: 1rem;
+}
+
+.video-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* No Connection State */
+.no-connection-state {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(30, 41, 59, 0.6));
+    backdrop-filter: blur(10px);
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+/* .remote-video-wrapper:has(video[src]:not([src=""])) .no-connection-state,
+video[srcObject]:not([srcObject=""]) ~ .no-connection-state {
+    opacity: 0;
+    pointer-events: none;
+} */
+
+.pulse-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-bottom: 1rem;
+    animation: pulse-expand 2s ease-in-out infinite;
+}
+
+.no-connection-state p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* ============================================================================
+   CONTROL PANEL
+   ============================================================================ */
+
+.control-panel {
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    animation: slideUp 0.6s ease-out 0.1s backwards;
+}
+
+/* Status Bar */
+.status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.status-icon {
+    display: inline-block;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+.status-text {
+    color: var(--success);
+}
+
+/* Call Input Section */
+.call-input-section {
+    display: flex;
+    gap: 1rem;
+}
+
+.input-wrapper {
+    display: flex;
+    gap: 0.75rem;
+    flex: 1;
+}
+
+.id-input {
+    flex: 1;
+    background: rgba(148, 163, 184, 0.1);
+    border: 2px solid var(--border);
+    color: var(--text-primary);
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-family: 'Courier New', monospace;
+    transition: var(--transition);
+}
+
+.id-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: rgba(99, 102, 241, 0.1);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.id-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.btn-call {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.btn-call:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+}
+
+.btn-call:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Button Grid */
+.button-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.control-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border: 2px solid var(--border);
+    background: rgba(148, 163, 184, 0.05);
+    color: var(--text-primary);
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.control-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.control-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: rgba(99, 102, 241, 0.1);
+    transform: translateY(-2px);
+}
+
+.control-btn:hover:not(:disabled)::before {
+    opacity: 1;
+}
+
+.control-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.control-btn .icon {
+    font-size: 1.75rem;
+    display: block;
+}
+
+.control-btn .label {
+    display: block;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.start-btn {
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.start-btn:hover:not(:disabled) {
+    border-color: var(--success);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.end-btn {
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+.end-btn:hover:not(:disabled) {
+    border-color: var(--danger);
+    background: rgba(239, 68, 68, 0.1);
+}
+
+/* ============================================================================
+   INFO PANEL & LOGS
+   ============================================================================ */
+
+.info-panel {
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    animation: slideUp 0.6s ease-out 0.2s backwards;
+}
+
+.info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background: rgba(99, 102, 241, 0.05);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+}
+
+.info-header h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.info-toggle {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-toggle:hover {
+    color: var(--primary);
+}
+
+.log-container {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 1rem 1.5rem;
+    transition: max-height 0.3s ease;
+}
+
+.log-container.collapsed {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 1.5rem;
+}
+
+.log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.log-entry {
+    font-family: 'Times New Roman', Times, serif,'Courier New', monospace;
+    font-size: 0.8rem;
+    font-weight: bold;
+    font-style: italic;
+    color: var(--text-secondary);
+
+    padding: 0.5rem 0.75rem;
+    background: rgba(97, 98, 179, 0.05);
+    border-left: 3px solid var(--primary);
+    border-radius: 4px;
+    animation: slideIn 0.3s ease;
+}
+
+/* Custom Scrollbar */
+.log-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.log-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.log-container::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.3);
+    border-radius: 3px;
+}
+
+.log-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.5);
+}
+
+/* ============================================================================
+   FOOTER
+   ============================================================================ */
+
+.footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+    background: rgba(15, 23, 42, 0.3);
+}
+
+/* ============================================================================
+   ANIMATIONS
+   ============================================================================ */
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+    }
+}
+
+@keyframes pulse-expand {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(236, 72, 153, 0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+
+@media (max-width: 1024px) {
+    .video-grid {
+        grid-template-columns: 1fr;
+        min-height: 400px;
+    }
+
+    .button-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar-content {
+        padding: 0 1rem;
+    }
+
+    .main-content {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --gap: 1rem;
+    }
+
+    .navbar {
+        padding: 0.75rem 1rem;
+    }
+
+    .logo {
+        font-size: 1.25rem;
+    }
+
+    .logo-icon {
+        font-size: 1.5rem;
+    }
+
+    .user-badge {
+        padding: 0.5rem 1rem;
+        font-size: 0.75rem;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+        min-height: 300px;
+    }
+
+    .video-overlay {
+        top: 0.75rem;
+        left: 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    .video-overlay.remote {
+        bottom: 0.75rem;
+        right: 0.75rem;
+    }
+
+    .control-panel {
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .input-wrapper {
+        flex-direction: column;
+    }
+
+    .btn-call {
+        width: 100%;
+    }
+
+    .id-input {
+        font-size: 0.85rem;
+    }
+
+    .control-btn {
+        padding: 1rem;
+    }
+
+    .button-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-header h3 {
+        font-size: 0.85rem;
+    }
+
+    .log-container {
+        max-height: 200px;
+        padding: 0.75rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar-content {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .logo {
+        font-size: 1rem;
+    }
+
+    .logo-icon {
+        font-size: 1.25rem;
+    }
+
+    .user-id-display {
+        font-family: 'JetBrains Mono', 'Courier New', monospace;
+        display: none;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        min-height: 250px;
+    }
+
+    .control-btn .icon {
+        font-size: 1.5rem;
+    }
+
+    .control-btn .label {
+        font-size: 0.75rem;
+    }
+
+    .status-indicator {
+        font-size: 0.8rem;
+    }
+}

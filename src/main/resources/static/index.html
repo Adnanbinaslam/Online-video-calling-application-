@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CallSync - Video Calling App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="background-animation"></div>
+
+    <div class="container">
+        <!-- Navigation Header -->
+        <header class="navbar">
+            <div class="navbar-content">
+                <div class="logo">
+                    <span class="logo-icon">📞</span>
+                    <span class="logo-text">CallSync</span>
+                </div>
+                <div class="user-badge">
+                    <span class="status-dot"></span>
+                    <span id="userId" class="user-id-display">Loading...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Video Section -->
+            <div class="video-grid">
+                <!-- Local Video -->
+                <div class="video-container local-video-wrapper">
+                    <div class="video-frame">
+                        <video id="localVideo" autoplay playsinline muted class="video-element"></video>
+                        <div class="video-overlay">
+                            <span class="video-label">You</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Remote Video -->
+                <div class="video-container remote-video-wrapper">
+                    <div class="video-frame">
+                        <video id="remoteVideo" autoplay playsinline class="video-element"></video>
+                        <div class="video-overlay remote">
+                            <span class="video-label">Caller</span>
+                        </div>
+                    </div>
+                    <div class="no-connection-state">
+                        <span class="pulse-dot"></span>
+                        <p>Waiting for incoming call...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <!-- Status Display -->
+                <div class="status-bar">
+                    <div class="status-indicator">
+                        <span class="status-icon" id="statusIcon">🔴</span>
+                        <span id="status" class="status-text">Ready to connect</span>
+                    </div>
+                </div>
+
+                <!-- Call Input Section -->
+                <div class="call-input-section">
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="remoteUserId" 
+                            placeholder="Paste friend's ID here..."
+                            class="id-input"
+                            maxlength="40"
+                        >
+                        <button id="callBtn" class="btn-call" disabled>
+                            <span class="btn-icon">📞</span>
+                            <span class="btn-text">Call</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="button-grid">
+                    <button id="startBtn" class="control-btn start-btn">
+                        <span class="icon">🎥</span>
+                        <span class="label">Start Camera</span>
+                    </button>
+                    <button id="hangupBtn" class="control-btn end-btn" disabled>
+                        <span class="icon">📵</span>
+                        <span class="label">End Call</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Info Panel -->
+        <div class="info-panel">
+            <div class="info-header">
+                <h3>📋 Connection Log</h3>
+                <button class="info-toggle" onclick="document.querySelector('.log-container').classList.toggle('collapsed')">−</button>
+            </div>
+            <div class="log-container">
+                <div id="logList" class="log-list"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>🔒 Encrypted End-to-End • 🌍 P2P Connection</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
